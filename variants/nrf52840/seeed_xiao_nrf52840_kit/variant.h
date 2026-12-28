@@ -266,6 +266,10 @@ static const uint8_t SCL = PIN_WIRE_SCL; // Not sure if this is needed
 #define BUTTON_PIN D5
 #endif
 
+#define MIN_BAT_MILLIVOLTS 3300
+#define BATTERY_LPCOMP_INPUT NRF_LPCOMP_INPUT_7
+#define BATTERY_LPCOMP_THRESHOLD NRF_LPCOMP_REF_SUPPLY_3_8
+
 #ifdef __cplusplus
 }
 #endif
