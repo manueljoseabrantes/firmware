@@ -14,17 +14,17 @@
 #define TEN_SECONDS_MS 10 * 1000
 #define MAX_INTERVAL INT32_MAX // FIXME: INT32_MAX to avoid overflow issues with Apple clients but should be UINT32_MAX
 
-#define min_default_telemetry_interval_secs IF_ROUTER(ONE_DAY / 2, 30 * 60)
+#define min_default_telemetry_interval_secs IF_ROUTER(30 * 60, 15 * 60)
 #define default_gps_update_interval IF_ROUTER(ONE_DAY, 2 * 60)
-#define default_telemetry_broadcast_interval_secs IF_ROUTER(ONE_DAY / 2, 60 * 60)
-#define default_broadcast_interval_secs IF_ROUTER(ONE_DAY / 2, 60 * 60)
+#define default_telemetry_broadcast_interval_secs IF_ROUTER(30 * 60, 15 * 60)
+#define default_broadcast_interval_secs IF_ROUTER(30 * 60, 15 * 60)
 #define default_broadcast_smart_minimum_interval_secs 5 * 60
 // Floor for our own position broadcasts when stationary (unchanged beyond the broadcast
 // precision) or fixed_position: identical positions get deduped by traffic management anyway.
 // One dedup tick (TrafficManagementModule::kPosTimeTickMs) above the window so this refresh
 // always clears the receivers' tick-quantised window instead of being dropped as a duplicate.
 #define default_position_stationary_broadcast_secs (default_traffic_mgmt_position_min_interval_secs + 6 * 60)
-#define min_default_broadcast_interval_secs IF_ROUTER(ONE_DAY / 2, 60 * 60)
+#define min_default_broadcast_interval_secs IF_ROUTER(30 * 60, 15 * 60)
 #define min_default_broadcast_smart_minimum_interval_secs 5 * 60
 #define default_wait_bluetooth_secs IF_ROUTER(1, 60)
 #define default_sds_secs IF_ROUTER(ONE_DAY, UINT32_MAX) // Default to forever super deep sleep
