@@ -207,6 +207,8 @@ static const uint8_t SCK = PIN_SPI_SCK;
 #define HICHG (22)                // P0.13: BQ25101 ISET 100mA instead of 50mA
 
 #define BATTERY_SENSE_RESOLUTION_BITS (10)
+#define BATTERY_LPCOMP_INPUT NRF_LPCOMP_INPUT_7
+#define BATTERY_LPCOMP_THRESHOLD NRF_LPCOMP_REF_SUPPLY_3_8
 
 /*
  * Wire Interfaces
