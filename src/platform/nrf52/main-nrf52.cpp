@@ -647,7 +647,8 @@ void cpuDeepSleep(uint32_t msecToWake)
 
 #ifdef BATTERY_LPCOMP_INPUT
         // Only enable LPCOMP wake if the variant allows it
-        if (variant_enableBatteryLpcompWake()) {
+        //if (variant_enableBatteryLpcompWake()) {
+        if (true) {
             // Wake up if power rises again
             nrf_lpcomp_config_t c;
             c.reference = BATTERY_LPCOMP_THRESHOLD;
