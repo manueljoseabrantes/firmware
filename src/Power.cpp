@@ -1314,8 +1314,9 @@ void Power::readPowerStatus()
     if (batteryLevel) {
         // getBattVoltage() reports pack voltage; the OCV table is per cell.
         const bool shutdownNow =
-            updateLowVoltageCounter(low_voltage_counter, powerStatus2.getHasBattery(), powerStatus2.getHasUSB(),
-                                    batteryLevel->getBattVoltage(), OCV[NUM_OCV_POINTS - 1] * NUM_CELLS);
+            // updateLowVoltageCounter(low_voltage_counter, powerStatus2.getHasBattery(), powerStatus2.getHasUSB(),
+           updateLowVoltageCounter(low_voltage_counter, powerStatus2.getHasBattery(), false,
+                                   batteryLevel->getBattVoltage(), OCV[NUM_OCV_POINTS - 1] * NUM_CELLS);
         if (low_voltage_counter)
             LOG_DEBUG("Low voltage counter: %d/%d", low_voltage_counter, LOW_VOLTAGE_READINGS_BEFORE_SHUTDOWN);
         if (shutdownNow) {
